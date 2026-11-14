@@ -211,8 +211,8 @@ student_score_info = {'Roy':45,
 # for student_name in student_score_info():
 #     print(f"{student_name} got {student_score_info[student_name]}")
 
-for student, score in student_score_info.items(): #[('Roy', 65), ('Sharon', 32), ('Therese', 67),
-    print(f"{student} got {score}")
+# for student, score in student_score_info.items(): #[('Roy', 65), ('Sharon', 32), ('Therese', 67),
+#     print(f"{student} got {score}")
 
 '''
 You have been given a item price dictionary.
@@ -227,9 +227,9 @@ items = {
 }
 
 new_items ={}
-for name,price in items.items():
-    price += price * 0.10
-    new_items[name]=new_price
+# for name,price in items.items():
+#     price += price * 0.10
+#     new_items[name]=new_price
 
 
 '''
@@ -239,8 +239,43 @@ you have been given two lists. create a dictionary from them
 clothing_item_name = ['shoes','t-shirt','hat','scarf']
 clothing_item_price = [500,400,1000,300]
 
+'''
+incremennt an index variables starting from 0 to 3
+index both lists using the index variables and fill up the dictionary 
+'''
+
 #Create empty dict
 clothing_items = {}
-for name in clothing_item_name:
-    for price in clothing_item_price:
-        clothing_item_price.append(name,price)
+# for name in clothing_item_name: 
+
+for i in range(len(clothing_item_name)):
+    clothing_items[clothing_item_name[i]]=clothing_item_price[i]
+print(clothing_items)
+
+'''
+collect the names and scores for 5 students
+create a dictionary with name as the key and score as the value 
+use the input function for above 
+
+calculate the average score 
+print the names of the student who scored above average
+'''
+students = {}
+
+for i in range(5):
+    student_name = input("Enter student name: ")
+    student_score = input("Enter student mark: ")
+    students[student_name]=student_score 
+
+# total_score = 0
+
+# for score in students.values():
+#     total_score += students[i]
+
+# average_score = total_score / 5
+
+average = sum(students.values())/len(students.values())
+
+for student,score in students.items():
+    if students[score] > average:
+        print(student)
