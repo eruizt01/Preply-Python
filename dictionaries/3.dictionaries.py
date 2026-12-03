@@ -6,13 +6,20 @@ ROAD MAP
 4. for loops- manipulate collections (lists, dictionaries, sets, tuples) at scale
 5. while loops- repeating something until something happens
 6. tuples- enforce standard
-7. dictionary -
+7. dictionary -mapping (creating connected data)
 
 WHAT WE HAVE DISCUSSED SO FAR
 
 what problems does dictionaries solve?
 dictionary structure (key, value pairs)
+usage of brackets in python 
 printing dictionary 
+
+modifying a key value pair
+adding a key vaule pair 
+getting a list of keys 
+list of vaules
+list of items (key value pairs)
 '''
 
 
@@ -46,8 +53,8 @@ print the names of the students who scored more than average
 '''
 
 '''
-scores = [45,32,67,89,32]
-names = ['Roy','Sharon','Threse','Niran','Ravi']
+# scores = [45,32,67,89,32]
+# names = ['Roy','Sharon','Threse','Niran','Ravi']
 
 # # How to 
 # #Roy got 45
@@ -55,121 +62,19 @@ names = ['Roy','Sharon','Threse','Niran','Ravi']
 #    print(f"{names[i]} has got the following mark: {scores[i]}")
 
 
-student_score_info = {
-    'Roy':45,
-    'Sharon':32,
-    'Therese':67,
-    'Niran':89,
-    'Ravi':32
-    }
+# student_score_info = {
+#     'Roy':45,
+#     'Sharon':32,
+#     'Therese':67,
+#     'Niran':89,
+#     'Ravi':32
+#     }
 
-print(student_score_info)
-
-'''
-
-BRACKET USAGE IN PYTHON 
-[] - square brackets
-
-    - list creation 
-    - list indexing
-    - list slicing
-    - tuple indexing
-    - tuple slicing
-    - dictionary indexing 
-    
-()- round brackets 
-
-    - tuple creation 
-    - functions and methods
-    - classes
-    
-{} - chain brackets (curly brackets)
-    - F strings 
-    - dictionary creation 
-    - set creation
-   
-'''
-
-
-
-# --------- MCQ TEST ON BRACKET USAGE IN PYTHON -----------------
-
+# print(student_score_info)
 
 '''
-1. Which type of brackets is used to create a list in Python?
-A. ()
-B. {}
-C. [] 
-D. <>
 
 
-
-2. Which brackets are used for list indexing and slicing?
-A. ()
-B. [] 
-C. {}
-D. <>
-
-
-
-3. Which bracket type is used to access a value in a dictionary using a key?
-A. ()
-B. [] 
-C. {}
-D. <>
-
-
-
-4. Which brackets are used to create a tuple?
-A. []
-B. {}
-C. () 
-D. <>
-
-
-
-5. Which bracket type is used when calling a function or a method?
-A. []
-B. {}
-C. () 
-D. <>
-
-
-6. Which brackets are used when defining a class in Python?
-A. []
-B. () 
-C. {}
-D. <>
-
-
-7. Which bracket type is used to create a dictionary?
-A. ()
-B. []
-C. {} 
-D. <>
-
-
-8. Which brackets are required when using an f-string?
-A. ()
-B. []
-C. {} 
-D. <>
-
-
-9. In the statement `fruits['cherries'] = 12000`, which brackets are used around the key?
-A. ()
-B. [] 
-C. {}
-D. <>
-
-
-10. Which of the following correctly matches the bracket type with its usage?
-A. () - dictionary creation 
-B. [] - function calls 
-C. {} - list slicing 
-D. () - tuple creation 
-
-'''
 
 student_score_info = {'Roy':45,
                       'Sharon':32,
@@ -215,8 +120,8 @@ student_score_info = {'Roy':45,
 #     print(f"{student} got {score}")
 
 '''
-You have been given a item price dictionary.
-Recreate the dictionary with a 10% price hike 
+# You have been given a item price dictionary.
+# Recreate the dictionary with a 10% price hike 
 '''
 
 items = {
@@ -233,15 +138,15 @@ new_items ={}
 
 
 '''
-you have been given two lists. create a dictionary from them
+# you have been given two lists. create a dictionary from them
 '''
 
 clothing_item_name = ['shoes','t-shirt','hat','scarf']
 clothing_item_price = [500,400,1000,300]
 
 '''
-incremennt an index variables starting from 0 to 3
-index both lists using the index variables and fill up the dictionary 
+# incremennt an index variables starting from 0 to 3
+# index both lists using the index variables and fill up the dictionary 
 '''
 
 #Create empty dict
@@ -250,22 +155,22 @@ clothing_items = {}
 
 for i in range(len(clothing_item_name)):
     clothing_items[clothing_item_name[i]]=clothing_item_price[i]
-print(clothing_items)
+# print(clothing_items)
 
 '''
-collect the names and scores for 5 students
-create a dictionary with name as the key and score as the value 
-use the input function for above 
+# collect the names and scores for 5 students
+# create a dictionary with name as the key and score as the value 
+# use the input function for above 
 
-calculate the average score 
-print the names of the student who scored above average
+# calculate the average score 
+# print the names of the student who scored above average
 '''
-students = {}
+# students = {}
 
-for i in range(5):
-    student_name = input("Enter student name: ")
-    student_score = input("Enter student mark: ")
-    students[student_name]=student_score 
+# for i in range(5):
+#     student_name = input("Enter student name: ")
+#     student_score = input("Enter student mark: ")
+#     students[student_name]=student_score 
 
 # total_score = 0
 
@@ -274,8 +179,155 @@ for i in range(5):
 
 # average_score = total_score / 5
 
-average = sum(students.values())/len(students.values())
+# average = sum(students.values())/len(students.values())
 
-for student,score in students.items():
-    if students[score] > average:
-        print(student)
+# for student,score in students.items():
+#     if students[score] > average:
+#         print(student)
+
+#CHECKING MEMBERSHIP
+if "Roy" in student_score_info:
+	print("Roy’s score is recorded")
+
+#use the above to get the value of a key
+#safely 
+if 'Jordan' in student_score_info:
+    print(student_score_info['Jordan'])
+else:
+    print("Jordan is not mentioned")
+
+
+print(student_score_info.get("Jordan","Jordan is not mentioned"))
+
+#REMOVING ENTRIES
+
+#REMOVING A KEY VALUE PAIR AND RETURNING VALUE
+#(POP REQUIRES THE KEY TO WORK)
+value=student_score_info.pop('Ravi')
+print(student_score_info)
+print(value)
+
+'''
+# Exhaust the list by going over it. 
+# if the scoore is lower than 45 print as fail. otherwise print as pass
+# create a list of names of passed peoplee
+'''
+
+student_score_info = {'Roy':45,
+                      'Sharon':32,
+                      'Therese':67,
+                      'Niran':89,
+                      'Ravi':32}
+
+# copy_of_student_score_info = copy(student_score_info)
+
+passed = []
+# for student in copy_of_student_score_info:
+#     score = student_score_info.pop(student)
+#     if score < 45:
+#         print("Fail")
+#     else:
+#         passed.append(student)
+#         print("Pass")
+
+# student_names =  list(student_score_info.keys())
+# i = 0 
+# while len(student_score_info)>0:
+#     student_name = student_names[i]
+#     score = student_score_info.pop(student_name)
+#     if score < 45:
+#         print("Fail")
+#     else:
+#         passed.append(student_name[i])
+#         print("Pass")
+#     i +=1
+
+#REMOVING A KEY VALUE PAIR AND RETURNING THE PAIR
+#(POPITEM DOES NOT REQUIRE AN ARGUMENT TO WORK)
+pair=student_score_info.popitem()
+print(student_score_info)
+print(pair)
+
+#MERGING AND UPDATING 
+extra_scores = {"Alice": 78, "Bob": 82}
+student_score_info.update(extra_scores)    # bulk-add or overwrite
+print(student_score_info)
+
+
+#CLEARING AND COPYING
+backup = student_score_info.copy()   # shallow copy of the dict
+student_score_info.clear()            # remove all entries
+
+'''
+
+'''
+Difference between shallow copy and deepcopy 
+
+import copy
+
+original = {
+    "name": "John",
+    "marks": [80, 90, 75]
+}
+
+# Shallow copy
+shallow = original.copy()
+
+# Modify the nested list
+original["marks"][0] = 100
+
+# Deep copy
+deep = copy.deepcopy(original)
+
+
+print("Original:", original)
+print("Shallow:", shallow)
+print("Deep:", deep)
+
+
+'''
+
+""" #CREATING DICTIONARIES FROM SEQUENCES
+scores = [15,45,32,67,89,32]
+names = ['Roy','Sharon','Threse','Niran','Ravi']
+
+print(list(zip(names,scores)))
+print(dict(zip(names,scores)))
+
+# [('Roy', 15), ('Sharon', 45), ('Threse', 32), ('Niran', 67), ('Ravi', 89)]
+# {'Roy': 15, 'Sharon': 45, 'Threse': 32, 'Niran': 67, 'Ravi': 89}
+
+# dict_name.items()
+
+fruits= {
+    'Jack fruit':34,
+    'Durian':90,
+    'Wood apple':32
+}
+
+print(fruits.items())
+
+for fruit, numbers in fruits: 
+    print(fruit) """
+
+#NESTED DICTIONARIES
+
+information = {
+    'Jonathan':{
+        'first_name':'Jonathan',
+        'last_name':'Harker'},
+    'Agatha':{
+        'first_name':'Agatha',
+        'last_name':'Harker'},
+    'Cleon':{
+        'firt_name':'Cleon',
+        'last_name':'Anderson'}
+    }
+
+print(information['Jonathan']['first_name'])
+print(information['Agatha']['last_name'])
+
+#create a  new entry for 'Jenny Henderson'
+
+information['Jenny'] = {'first_name': 'Jenny', 
+                        'last_name': 'Henderson'}
